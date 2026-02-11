@@ -1,0 +1,44 @@
+"use client";
+
+import { useInfo } from "@/app/UserProvider";
+import { Button } from "@/components/Button";
+
+export function Navbar() {
+  const { info, theme, toggleTheme } = useInfo();
+  return (
+    <div className="flex justify-between items-center p-4 bg-transparent w-full max-w-4xl mx-auto dark:bg-[#0F172A] ">
+      <div className="flex  flex-col   ">
+        <div className="font-extrabold tracking-tight text-lg text-[#6366F1] ">
+          QG
+        </div>
+        <div>
+          <p className="tracking-widest text-black text-xs uppercase font-bold">
+            {" "}
+            Motivational Quotes
+          </p>
+        </div>
+      </div>
+
+      <div className="flex flex-wrap items-center gap-3 text-right">
+        <div className="flex gap-2  items-center">
+          <p className="text-sm hidden md:block font-black dark:text-[#ABB1B9] leading-none">
+            {info.username}
+          </p>
+
+          <span className="bg-[#6366F1] w-10 h-10 rounded-full bg-[#6366F1] flex items-center justify-center text-white shadow-lg">
+            👤
+          </span>
+        </div>
+        <div className="">
+          <Button
+            onClick={toggleTheme}
+            variant="themeBtn"
+            className="w-full  p-0 h-10 w-10  "
+          >
+            {theme === "dark" ? "☀️ " : "🌙 "}{" "}
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
+}

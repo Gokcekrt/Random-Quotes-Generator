@@ -33,7 +33,9 @@ export default function UserLikedQuotes() {
             </Card>
           ))
         ) : (
-          <Body2 element="p">You havent liked any quotes yet.</Body2>
+          <Body2 element="p">
+            {info.username} havent liked any quotes yet.
+          </Body2>
         )}
       </div>
     </div>

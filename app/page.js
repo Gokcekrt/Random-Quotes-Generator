@@ -6,12 +6,10 @@ import { Title } from "@/components/Title";
 import { Body2 } from "@/components/Body2";
 import { Button } from "@/components/Button";
 import { useQuotes, useQuotesDispatch } from "@/app/QuotesProvider";
-import { useInfo } from "@/app/UserProvider";
 
 export default function Home() {
   const { quotes, currentQuoteIndex } = useQuotes(); //contexti kullanmak istediğimiz yerde useContext hookunu kullanarak contexti çağırıyoruz
   const { setQuotes, setCurrentQuoteIndex } = useQuotesDispatch(); //contexti kullanmak istediğimiz yerde useContext hookunu kullanarak contexti çağırıyoruz
-  const { info, theme, toggleTheme } = useInfo();
 
   function handleNextQuote() {
     const nextIndex = getRandomNumber(0, quotes.length - 1);
@@ -60,8 +58,12 @@ export default function Home() {
             <span className="p-2">{quotes[currentQuoteIndex].likedBy}</span>
           </div>
           <div className="self-end">
-            <Button variant="secondary" onClick={handleNextQuote}>
-              Next quote {">"}
+            <Button
+              variant="secondary"
+              aria-label="Show next motivational quote"
+              onClick={handleNextQuote}
+            >
+              Next quote
             </Button>
           </div>
         </div>

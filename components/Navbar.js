@@ -12,7 +12,7 @@ export function Navbar() {
           QG
         </div>
         <div>
-          <p className="tracking-widest text-black text-xs uppercase font-bold">
+          <p className="tracking-widest text-black dark:text-[#ABB1B9] text-xs uppercase font-bold">
             {" "}
             Motivational Quotes
           </p>

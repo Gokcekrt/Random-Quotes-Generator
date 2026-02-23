@@ -1,59 +1,41 @@
 "use client";
 
-import { quotes } from "./quotes";
-import { useState } from "react";
-import { getRandomNumber } from "@/app/utils";
 import { Card } from "@/components/Card";
 import { Title } from "@/components/Title";
 import { Body2 } from "@/components/Body2";
 import { Button } from "@/components/Button";
+import { useQuotes, useQuotesDispatch } from "@/app/QuotesProvider";
 
 export default function Home() {
-  const [currentQuoteIndex, setCurrentQuoteIndex] = useState(2); //hook function old.için export defaultun en başına yazdık
-  const [likeCount, setLikeCount] = useState(quotes);
-
-  function handleNextQuote() {
-    const nextIndex = getRandomNumber(0, quotes.length - 1);
-    if (nextIndex === currentQuoteIndex) {
-      handleNextQuote();
-    } else {
-      setCurrentQuoteIndex(nextIndex);
-    }
-  }
-
-  function handleCountLike() {
-    console.log("Güncel likeCount değeri:", likeCount); // test
-    const updatedQuoteList = likeCount.map((item, index) => {
-      //likecount bana indexli arrayi veriyor object arrayi gibi
-      if (index === currentQuoteIndex) {
-        return {
-          ...item, //değişmeyen iki key value burda kalacak
-          likedBy: item.likedBy + 1,
-        };
-      } else {
-        return item;
-      }
-    });
-    setLikeCount(updatedQuoteList);
-  }
+  const { quotes, currentQuoteIndex } = useQuotes(); //contexti kullanmak istediğimiz yerde useContext hookunu kullanarak contexti çağırıyoruz
+  const { handleNextQuote, handleCountLike } = useQuotesDispatch(); //contexti kullanmak istediğimiz yerde useContext hookunu kullanarak contexti çağırıyoruz
 
   return (
     // JSX
-    <main className="min-h-dvh flex items-center justify-center">
+    <main className="min-h-dvh flex flex-col items-center mt-12">
       <Card>
         <Title>{quotes[currentQuoteIndex].quote}</Title>
-        <Body2 align="right" style="italic" element="span">
-          by {quotes[currentQuoteIndex].author}
+        <Body2
+          align="right"
+          style="italic"
+          element="span"
+          className="text-[#6366F1] p-4"
+        >
+          -{quotes[currentQuoteIndex].author}
         </Body2>
         <div className="flex  justify-between mt-4 gap-4">
-          <div className="self-start">
-            <Button variant="like" onClick={handleCountLike}>
+          <div className="self-start rounded-2xl  bg-[#F1F5F9] dark:bg-[#2B364E]">
+            <Button variant="ghost" onClick={handleCountLike}>
               ♥
             </Button>
-            <span className="p-2">{likeCount[currentQuoteIndex].likedBy}</span>
+            <span className="p-2">{quotes[currentQuoteIndex].likedBy}</span>
           </div>
           <div className="self-end">
-            <Button variant="secondary" onClick={handleNextQuote}>
+            <Button
+              variant="secondary"
+              aria-label="Show next motivational quote"
+              onClick={handleNextQuote}
+            >
               Next quote
             </Button>
           </div>

@@ -3,6 +3,7 @@ export function Body2({
   align = "left",
   style = "normal",
   element = "p",
+  className = "",
   children,
 }) {
   const alignClass = () => {
@@ -33,9 +34,15 @@ export function Body2({
 
   if (element === "span") {
     return (
-      <span className={`${alignClass()} ${styleClass()}`}>{children}</span>
+      <span className={`${alignClass()} ${styleClass()} ${className}`}>
+        {children}
+      </span>
     );
   } else {
-    return <p className={`${alignClass()} ${styleClass()}`}>{children}</p>;
+    return (
+      <p className={`${alignClass()} ${styleClass()} ${className}`}>
+        {children}
+      </p>
+    );
   }
 }

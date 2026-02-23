@@ -14,6 +14,7 @@ export function Button({
         return "bg-transparent text-md text-red-600 dark:text-gray-300 hover:bg-gray-300 dark:hover:bg-[#5558e3]";
       case "themeBtn":
         return "bg-transparent hover:bg-slate-100  dark:hover:bg-white/10";
+
       default:
         return "";
     }

@@ -1,6 +1,5 @@
 "use client";
 
-import { getRandomNumber } from "@/app/utils";
 import { Card } from "@/components/Card";
 import { Title } from "@/components/Title";
 import { Body2 } from "@/components/Body2";
@@ -9,33 +8,7 @@ import { useQuotes, useQuotesDispatch } from "@/app/QuotesProvider";
 
 export default function Home() {
   const { quotes, currentQuoteIndex } = useQuotes(); //contexti kullanmak istediğimiz yerde useContext hookunu kullanarak contexti çağırıyoruz
-  const { setQuotes, setCurrentQuoteIndex } = useQuotesDispatch(); //contexti kullanmak istediğimiz yerde useContext hookunu kullanarak contexti çağırıyoruz
-
-  function handleNextQuote() {
-    const nextIndex = getRandomNumber(0, quotes.length - 1);
-    if (nextIndex === currentQuoteIndex) {
-      handleNextQuote();
-    } else {
-      setCurrentQuoteIndex(nextIndex);
-    }
-  }
-
-  function handleCountLike() {
-    const currentQuote = quotes[currentQuoteIndex];
-    const updatedQuoteList = {
-      ...currentQuote,
-      likedBy: currentQuote.likedBy + 1,
-    };
-    setQuotes((prevQuotes) => {
-      return prevQuotes.map((quoteObject) => {
-        if (quoteObject.quote === currentQuote.quote) {
-          return updatedQuoteList;
-        } else {
-          return quoteObject;
-        }
-      });
-    });
-  }
+  const { handleNextQuote, handleCountLike } = useQuotesDispatch(); //contexti kullanmak istediğimiz yerde useContext hookunu kullanarak contexti çağırıyoruz
 
   return (
     // JSX

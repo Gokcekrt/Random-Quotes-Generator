@@ -17,7 +17,7 @@ export function UserProvider({ children }) {
   const [theme,setTheme]=useState("light");
   const toggleTheme=()=>{
     setTheme((prevTheme)=>(prevTheme==="light" ? "dark" : "light"));
-    console.log(theme);
+   
   }//baştan bu ayarlamayı yaptık 
 
   return (

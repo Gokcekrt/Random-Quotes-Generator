@@ -1,10 +1,10 @@
 "use client";
 
-import { Card } from "@/components/Card";
-import { Title } from "@/components/Title";
-import { Body2 } from "@/components/Body2";
-import { useQuotes } from "@/app/QuotesProvider"; //contexti kullanmak istediğimiz yerde useContext hookunu kullanarak contexti çağırıyoruz
-import { useInfo } from "@/app/UserProvider";
+import { Card } from "../../../components/Card";
+import { Title } from "../../../components/Title";
+import { Body2 } from "../../../components/Body2";
+import { useQuotes } from "../../QuotesProvider"; //contexti kullanmak istediğimiz yerde useContext hookunu kullanarak contexti çağırıyoruz
+import { useInfo } from "../../UserProvider";
 
 export default function UserLikedQuotes() {
   const { quotes } = useQuotes(); //contexti kullanmak istediğimiz yerde useContext hookunu kullanarak contexti çağırıyoruz

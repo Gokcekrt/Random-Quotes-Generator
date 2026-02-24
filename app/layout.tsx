@@ -1,10 +1,11 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { QuotesProvider } from "@/app/QuotesProvider.jsx";
-import { Navbar } from "@/components/Navbar";
-import { UserProvider } from "@/app/UserProvider.jsx";
-import { MenuBar } from "@/components/TopNav";
-import { Footer } from "@/components/Footer";
+import { QuotesProvider } from "./QuotesProvider";
+import { Navbar } from "../components/Navbar";
+import { UserProvider } from "./UserProvider";
+import { MenuBar } from "../components/TopNav";
+import { Footer } from "../components/Footer";
+import { JSX } from "react";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -16,12 +17,16 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+interface RootLayoutProps {
+  children: React.ReactNode;
+}
+
 export const metadata = {
   title: "Random Quotes App",
   description: "Motivational quotes for every day.",
 };
 
-export default function RootLayout({ children }) {
+export default function RootLayout({ children }: RootLayoutProps): JSX.Element {
   return (
     <html lang="en">
       <body

@@ -1,9 +1,10 @@
 "use client";
 
-import { useInfo } from "@/app/UserProvider";
-import { Card } from "@/components/Card";
+import { useInfo } from "../UserProvider";
+import { Card } from "../../components/Card";
+import { JSX } from "react/jsx-dev-runtime";
 
-export default function User() {
+export default function User(): JSX.Element {
   const { info } = useInfo();
   return (
     <main className="min-h-dvh flex items-center justify-center p-4 ">

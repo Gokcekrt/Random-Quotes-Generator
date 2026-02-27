@@ -1,5 +1,6 @@
 "use client";
 
+import { useUser } from "@auth0/nextjs-auth0/client"; // v4 kütüphanesi
 import { JSX } from "react";
 import { useInfo } from "../app/UserProvider";
 import Link from "next/link";
@@ -27,6 +28,9 @@ function MenuItem({
 
 export function MenuBar(): JSX.Element {
   const { info, theme, toggleTheme } = useInfo();
+  const { user } = useUser();
+  if (!user) return null;
+
   return (
     <div className="w-full max-w-2xl mx-auto flex flex-col ">
       <div className=" ">
@@ -37,17 +41,18 @@ export function MenuBar(): JSX.Element {
           </MenuItem>
 
           <MenuItem href="/user/likedQuotes">
-            <span>♥</span> <span>Favorite Quotes</span>
+            <span>♥</span>
+            <span>Favorite Quotes</span>
           </MenuItem>
 
-          <MenuItem href="/user">
+          <MenuItem href="/user/profile">
             <span>👤</span>
             <span>Profile</span>
           </MenuItem>
 
-          <MenuItem href="/signup">
-            <span>🔍</span>
-            <span>Sign up</span>
+          <MenuItem href="/auth/logout">
+            <span>🚪</span>
+            <span>Logout</span>
           </MenuItem>
         </nav>
       </div>

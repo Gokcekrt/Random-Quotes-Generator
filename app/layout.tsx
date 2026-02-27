@@ -2,10 +2,11 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { QuotesProvider } from "./QuotesProvider";
 import { Navbar } from "../components/Navbar";
-import { UserProvider } from "./UserProvider";
-import { MenuBar } from "../components/TopNav";
 import { Footer } from "../components/Footer";
+import { MenuBar } from "../components/TopNav";
 import { JSX } from "react";
+import { Auth0Provider } from "@auth0/nextjs-auth0/client";
+import { UserProvider } from "./UserProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -17,27 +18,29 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-interface RootLayoutProps {
-  children: React.ReactNode;
-}
-
 export const metadata = {
   title: "Random Quotes App",
   description: "Motivational quotes for every day.",
 };
 
-export default function RootLayout({ children }: RootLayoutProps): JSX.Element {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}): JSX.Element {
   return (
     <html lang="en">
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <UserProvider>
-          <Navbar />
-          <MenuBar />
-          <QuotesProvider>{children}</QuotesProvider>
-          <Footer></Footer>
-        </UserProvider>
+        <Auth0Provider>
+          <UserProvider>
+            <Navbar />
+            <MenuBar />
+            <QuotesProvider>{children}</QuotesProvider>
+            <Footer />
+          </UserProvider>
+        </Auth0Provider>
       </body>
     </html>
   );

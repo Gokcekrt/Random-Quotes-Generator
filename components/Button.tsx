@@ -1,4 +1,5 @@
 import React, { JSX } from "react";
+import { Slot } from "@radix-ui/react-slot";
 
 interface ButtonProps {
   onClick?: () => void;
@@ -6,9 +7,11 @@ interface ButtonProps {
   className?: string;
   children: React.ReactNode;
   type?: "button" | "submit" | "reset";
+  asChild?: boolean;
 }
 
 export function Button({
+  asChild = false,
   onClick,
   variant = "primary",
   className = "",
@@ -37,14 +40,14 @@ export function Button({
       variantStyles = "";
       break;
   }
-
+  const Comp = asChild ? Slot : "button";
   return (
-    <button
-      type={type}
+    <Comp
+      type={asChild ? undefined : type}
       onClick={onClick}
       className={`py-2 px-4 rounded-md  cursor-pointer ${variantStyles} ${className}`}
     >
       {children}
-    </button>
+    </Comp>
   );
 }

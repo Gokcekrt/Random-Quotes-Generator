@@ -1,4 +1,10 @@
-const rawQuotes = [
+
+type Quote = {
+  quote: string;
+  author: string;
+  likedBy?: number;};
+
+const rawQuotes:Quote[] = [
   {
     quote: "Be yourself; everyone else is already taken.",
     author: "Oscar Wilde",

@@ -1,11 +1,19 @@
 // align, style, element and children are PROPS
+type Body2Props = {
+  align?: "left" | "center" | "right" | "justify";
+  style?: "normal" | "italic";
+  element?: "p" | "span";
+  className?: string;
+  children: React.ReactNode;
+};
+
 export function Body2({
   align = "left",
   style = "normal",
   element = "p",
   className = "",
   children,
-}) {
+}: Body2Props) {
   const alignClass = () => {
     switch (align) {
       case "left":

@@ -1,4 +1,11 @@
-export function Card({ children, className = "" }) {
+import React from "react";
+
+interface CardProps {
+  children: React.ReactNode; //içine herhangi bir React öğesi alabilir title, text, button gibi
+  className?: string;
+}
+
+export function Card({ children, className = "" }: CardProps) {
   return (
     <div
       className={`

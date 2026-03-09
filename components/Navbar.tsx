@@ -1,8 +1,8 @@
 "use client";
 
 import { JSX } from "react/jsx-dev-runtime";
-import { useInfo } from "../app/UserProvider";
-import { Button } from "./Button";
+import { useInfo } from "@/app/UserProvider";
+import { Button } from "@/components/Button";
 import { useUser } from "@auth0/nextjs-auth0";
 
 export function Navbar(): JSX.Element {

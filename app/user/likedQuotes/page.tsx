@@ -1,9 +1,9 @@
 "use client";
 
-import { Card } from "../../../components/Card";
-import { Title } from "../../../components/Title";
-import { Body2 } from "../../../components/Body2";
-import { useQuotes } from "../../QuotesProvider"; //contexti kullanmak istediğimiz yerde useContext hookunu kullanarak contexti çağırıyoruz
+import { Card } from "@/components/Card";
+import { Title } from "@/components/Title";
+import { Body2 } from "@/components/Body2";
+import { useQuotes } from "@/app/QuotesProvider"; //contexti kullanmak istediğimiz yerde useContext hookunu kullanarak contexti çağırıyoruz
 
 import { useUser } from "@auth0/nextjs-auth0";
 

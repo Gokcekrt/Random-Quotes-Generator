@@ -1,5 +1,5 @@
 "use client";
-import { useInfo } from "../app/UserProvider";
+import { useInfo } from "@/app/UserProvider";
 
 export function Footer() {
   const { theme } = useInfo();

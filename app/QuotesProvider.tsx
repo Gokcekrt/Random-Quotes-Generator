@@ -1,8 +1,8 @@
 "use client";
 
-import { quotes as initialQuotes } from "./quotes";
+import { quotes as initialQuotes } from "@/app/quotes";
 import { createContext, useState, useContext } from "react";
-import { getRandomNumber } from "./utils";
+import { getRandomNumber } from "@/app/utils";
 
 interface Quote {
   quote: string;

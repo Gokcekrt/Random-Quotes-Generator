@@ -1,10 +1,10 @@
 "use client";
 
-import { Card } from "../components/Card";
-import { Title } from "../components/Title";
-import { Body2 } from "../components/Body2";
-import { Button } from "../components/Button";
-import { useQuotes, useQuotesDispatch } from "./QuotesProvider";
+import { Card } from "@/components/Card";
+import { Title } from "@/components/Title";
+import { Body2 } from "@/components/Body2";
+import { Button } from "@/components/Button";
+import { useQuotes, useQuotesDispatch } from "@/app/QuotesProvider"; //contexti kullanmak istediğimiz yerde useContext hookunu kullanarak contexti çağırıyoruz
 import { JSX } from "react/jsx-dev-runtime";
 
 export default function Home(): JSX.Element {

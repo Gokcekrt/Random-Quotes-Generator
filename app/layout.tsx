@@ -48,7 +48,7 @@ export default async function RootLayout({
                 </main>
               </>
             ) : (
-              <main className="min-h-dvh flex flex-col items-center justify-center px-4">
+              <main className=" w-full min-h-dvh flex flex-col items-center justify-center px-4">
                 <div className="w-full max-w-md flex flex-col items-center">
                   <div className="gap-4 text-center p-4 mb-4 uppercase font-bold">
                     <h1 className="text-6xl font-black text-indigo-600">

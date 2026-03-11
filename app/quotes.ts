@@ -1,5 +1,5 @@
 
-type Quote = {
+export type Quote = {
   quote: string;
   author: string;
   likedBy?: number;};

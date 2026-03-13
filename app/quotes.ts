@@ -4,6 +4,12 @@ export type Quote = {
   author: string;
   likedBy?: number;};
 
+
+export interface NewQuoteInput {
+  author: string;
+  quote: string;
+}
+
 const rawQuotes:Quote[] = [
   {
     quote: "Be yourself; everyone else is already taken.",

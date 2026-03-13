@@ -18,12 +18,15 @@ import { Spinner } from "@/components/ui/spinner";
 import { useActionState } from "react";
 
 import { addQuote } from "@/app/actions/newQuoteAction";
-import { Quote } from "@/app/quotes";
+import { NewQuoteInput, Quote } from "@/app/quotes";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { NewQuoteSchema } from "@/app/schemas/page";
 
 export type NewQuoteFormState = {
   success: boolean;
   error?: any;
-  data?: Partial<Quote>;
+  data?: Partial<NewQuoteInput>;
 };
 
 const initialFormState: NewQuoteFormState = {
@@ -35,8 +38,16 @@ export default function CreateQuotes() {
     NewQuoteFormState,
     FormData
   >(addQuote, initialFormState);
-  const { quotes } = useQuotes();
+
   const { user } = useUser();
+
+  const {
+    register,
+    formState: { errors: ClientFormErrors, isValid: isFormValid },
+  } = useForm<NewQuoteInput>({
+    mode: "onChange",
+    resolver: zodResolver(NewQuoteSchema),
+  });
 
   if (isPending) {
     return (
@@ -57,6 +68,9 @@ export default function CreateQuotes() {
       </div>
     );
   }
+
+  console.log("Form errors:", ClientFormErrors);
+  console.log("Action state:", state);
   return (
     <div className="w-full max-w-4xl px-4 ">
       <div className="flex justify-center">
@@ -76,19 +90,31 @@ export default function CreateQuotes() {
                     <FieldLabel htmlFor="author-input">Author Name</FieldLabel>
                     <Input
                       id="author-input"
-                      placeholder="Evil Rabbit"
-                      required
-                      type="text"
-                      maxLength={50}
-                      name="author"
-                      aria-describedby="author-hint"
+                      aria-describedby="author-error"
                       defaultValue={state.data?.author}
+                      {...register("author", {
+                        required: "Author input is required",
+                        maxLength: {
+                          value: 50,
+                          message:
+                            "Author name must be less than 50 characters",
+                        },
+                        minLength: {
+                          value: 2,
+                          message:
+                            "Author name must be at least 2 characters long",
+                        },
+                      })}
                     />
-                    {state.error?.author && (
-                      <FieldDescription>
-                        {state.error?.author?.join(";")}
+                    {ClientFormErrors?.author ? (
+                      <FieldDescription className="text-red-500">
+                        {ClientFormErrors.author.message}
                       </FieldDescription>
-                    )}
+                    ) : state.error?.author ? (
+                      <FieldDescription className="text-red-500">
+                        {state.error.author.join("; ")}
+                      </FieldDescription>
+                    ) : null}
                   </Field>
                 </FieldGroup>
                 <FieldGroup>
@@ -96,19 +122,29 @@ export default function CreateQuotes() {
                     <FieldLabel htmlFor="quote-textarea">Quote Text</FieldLabel>
                     <Textarea
                       id="quote-textarea"
-                      placeholder="Add your quote here"
-                      className="resize-none"
-                      required
-                      maxLength={300}
-                      name="quote"
-                      aria-describedby="quote-hint"
+                      aria-describedby="quote-error"
                       defaultValue={state.data?.quote}
+                      {...register("quote", {
+                        required: "Quote input is required",
+                        maxLength: {
+                          value: 300,
+                          message: "Quote must be less than 300 characters",
+                        },
+                        minLength: {
+                          value: 2,
+                          message: "Quote must be at least 2 characters long",
+                        },
+                      })}
                     />
-                    {state.error?.author && (
-                      <FieldDescription>
-                        {state.error?.quote?.join(";")}
+                    {ClientFormErrors?.quote ? (
+                      <FieldDescription className="text-red-500">
+                        {ClientFormErrors.quote.message}
                       </FieldDescription>
-                    )}
+                    ) : state.error?.quote ? (
+                      <FieldDescription className="text-red-500">
+                        {state.error.quote.join("; ")}
+                      </FieldDescription>
+                    ) : null}
                   </Field>
                 </FieldGroup>
               </FieldSet>
@@ -122,7 +158,9 @@ export default function CreateQuotes() {
                 >
                   Clear
                 </Button>
-                <Button type="submit">Save Quote</Button>
+                <Button disabled={!isFormValid} type="submit">
+                  Save Quote
+                </Button>
               </Field>
             </FieldSet>
           </form>

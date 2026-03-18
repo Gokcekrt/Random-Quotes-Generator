@@ -1,8 +1,14 @@
 
-type Quote = {
+export type Quote = {
   quote: string;
   author: string;
   likedBy?: number;};
+
+
+export interface NewQuoteInput {
+  author: string;
+  quote: string;
+}
 
 const rawQuotes:Quote[] = [
   {

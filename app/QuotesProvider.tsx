@@ -3,12 +3,7 @@
 import { quotes as initialQuotes } from "@/app/quotes";
 import { createContext, useState, useContext } from "react";
 import { getRandomNumber } from "@/app/utils";
-
-interface Quote {
-  quote: string;
-  author: string;
-  likedBy: number;
-}
+import { Quote } from "@/app/quotes";
 
 interface QuotesProviderProps {
   children: React.ReactNode;

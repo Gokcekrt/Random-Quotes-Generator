@@ -13,7 +13,7 @@ export function MenuBar(): JSX.Element {
   return (
     <div className="w-full max-w-2xl mx-auto flex flex-col ">
       <div className=" ">
-        <nav className="mt-12 grid grid-cols-4 gap-2 text-sm text-gray-700 dark:text-gray-200">
+        <nav className="mt-12 grid grid-cols-5 gap-2 text-sm text-gray-700 dark:text-gray-200">
           <MenuItem href="/">
             <span role="img" aria-label="home" aria-hidden="true">
               🏠
@@ -33,6 +33,12 @@ export function MenuBar(): JSX.Element {
               👤
             </span>
             <span>Profile</span>
+          </MenuItem>
+          <MenuItem href="/user/createQuotes">
+            <span role="img" aria-label="create quote" aria-hidden="true">
+              ✍️
+            </span>
+            <span>Create Quote</span>
           </MenuItem>
 
           <MenuItem href="/auth/logout">

@@ -4,6 +4,7 @@ import { QuotesProvider } from "@/app/QuotesProvider";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { MenuBar } from "@/components/TopNav";
+import { getQuotes } from "@/app/services/quotes";
 
 import { Auth0Provider } from "@auth0/nextjs-auth0/client";
 import { UserProvider } from "@/app/UserProvider";
@@ -30,8 +31,9 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const session = await auth0.getSession();
+  const session = await auth0.getSession(); //Bu fonksiyon, kullanıcının tarayıcısındaki çerezleri (cookies) kontrol ederek sunucu üzerinde kimliğini doğrular.
   const user = session?.user;
+  const mongoQuotes = user ? await getQuotes() : []; //Eğer kullanıcı doğrulanmışsa, getQuotes fonksiyonu çağrılarak MongoDB'den alıntılar çekilir. Eğer kullanıcı doğrulanmamışsa, mongoQuotes boş bir dizi olarak atanır.
   return (
     <html lang="en">
       <body
@@ -44,7 +46,9 @@ export default async function RootLayout({
               <>
                 <MenuBar />
                 <main className="min-h-dvh flex flex-col items-center mt-12 ">
-                  <QuotesProvider>{children}</QuotesProvider>
+                  <QuotesProvider initialQuotes={mongoQuotes}>
+                    {children}
+                  </QuotesProvider>
                 </main>
               </>
             ) : (

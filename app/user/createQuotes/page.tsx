@@ -1,6 +1,5 @@
 "use client";
 
-import { useQuotes } from "@/app/QuotesProvider";
 import { useUser } from "@auth0/nextjs-auth0/client";
 import { Card } from "@/components/Card";
 import {
@@ -18,22 +17,28 @@ import { Spinner } from "@/components/ui/spinner";
 import { useActionState } from "react";
 
 import { addQuote } from "@/app/actions/newQuoteAction";
-import { NewQuoteInput, Quote } from "@/app/quotes";
+import { NewQuoteInput } from "@/app/types/quotes";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { NewQuoteSchema } from "@/app/schemas/page";
 
 export type NewQuoteFormState = {
   success: boolean;
-  error?: any;
+  error?: QuoteError;
   data?: Partial<NewQuoteInput>;
+  message?: string;
+};
+
+export type QuoteError = {
+  author?: string[];
+  quote?: string[];
 };
 
 const initialFormState: NewQuoteFormState = {
   success: false,
 };
 
-export default function CreateQuotes() {
+export default function CreateQuotePage() {
   const [state, dispatchAction, isPending] = useActionState<
     NewQuoteFormState,
     FormData
@@ -62,15 +67,13 @@ export default function CreateQuotes() {
   if (state.success) {
     return (
       <div className="w-full max-w-4xl px-4">
-        <h2 className="text-2xl font-bold text-green-600">
+        <h2 className="text-2xl font-bold text-green-600 dark:text-green-400">
           Quote added successfully!
         </h2>
       </div>
     );
   }
 
-  console.log("Form errors:", ClientFormErrors);
-  console.log("Action state:", state);
   return (
     <div className="w-full max-w-4xl px-4 ">
       <div className="flex justify-center">
@@ -78,10 +81,11 @@ export default function CreateQuotes() {
           <form action={dispatchAction}>
             <FieldGroup>
               <FieldSet>
-                <FieldLegend className="text-3xl font-black tracking-tighter text-indigo-600 dark:text-indigo-400">
+                <FieldLegend variant="heading">
+                  {" "}
                   Share your inspiration
                 </FieldLegend>
-                <FieldDescription className="text-lg text-slate-500 mt-2">
+                <FieldDescription variant="default">
                   It's a simple form to create quotes, you can add more fields
                   as you need.
                 </FieldDescription>
@@ -107,11 +111,11 @@ export default function CreateQuotes() {
                       })}
                     />
                     {ClientFormErrors?.author ? (
-                      <FieldDescription className="text-red-500">
+                      <FieldDescription id="author-error" variant="error">
                         {ClientFormErrors.author.message}
                       </FieldDescription>
                     ) : state.error?.author ? (
-                      <FieldDescription className="text-red-500">
+                      <FieldDescription id="author-error" variant="error">
                         {state.error.author.join("; ")}
                       </FieldDescription>
                     ) : null}
@@ -137,11 +141,11 @@ export default function CreateQuotes() {
                       })}
                     />
                     {ClientFormErrors?.quote ? (
-                      <FieldDescription className="text-red-500">
+                      <FieldDescription id="quote-error" variant="error">
                         {ClientFormErrors.quote.message}
                       </FieldDescription>
                     ) : state.error?.quote ? (
-                      <FieldDescription className="text-red-500">
+                      <FieldDescription id="quote-error" variant="error">
                         {state.error.quote.join("; ")}
                       </FieldDescription>
                     ) : null}
@@ -151,11 +155,7 @@ export default function CreateQuotes() {
             </FieldGroup>
             <FieldSet className="mt-2">
               <Field orientation="horizontal">
-                <Button
-                  variant="outline"
-                  type="button"
-                  onClick={() => window.location.reload()}
-                >
+                <Button variant="outline" type="reset">
                   Clear
                 </Button>
                 <Button disabled={!isFormValid} type="submit">
@@ -169,7 +169,7 @@ export default function CreateQuotes() {
             <span className="font-bold text-indigo-600 dark:text-indigo-400 text-sm">
               {user?.name === user?.email ? user?.name : user?.email}
             </span>{" "}
-            created quotes.
+            creating quotes.
           </div>
         </Card>
       </div>

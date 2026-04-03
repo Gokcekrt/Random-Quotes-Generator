@@ -20,19 +20,32 @@ function FieldSet({ className, ...props }: React.ComponentProps<"fieldset">) {
   );
 }
 
+const fieldLegendVariants = cva("mb-1.5 font-medium", {
+  variants: {
+    variant: {
+      legend: "text-base",
+      label: "text-sm",
+      heading:
+        "text-3xl font-black tracking-tighter text-indigo-600 dark:text-indigo-400",
+    },
+  },
+  defaultVariants: {
+    variant: "legend",
+  },
+});
+
 function FieldLegend({
   className = "",
   variant = "legend",
   ...props
-}: React.ComponentProps<"legend"> & { variant?: "legend" | "label" }) {
+}: React.ComponentProps<"legend"> & {
+  variant?: "legend" | "label" | "heading";
+}) {
   return (
     <legend
       data-slot="field-legend"
       data-variant={variant}
-      className={cn(
-        "mb-1.5 font-medium data-[variant=label]:text-sm data-[variant=legend]:text-base",
-        className,
-      )}
+      className={cn(fieldLegendVariants({ variant, className }))}
       {...props}
     />
   );
@@ -130,20 +143,31 @@ function FieldTitle({ className = "", ...props }: React.ComponentProps<"div">) {
     />
   );
 }
+const fieldDescriptionVariants = cva(
+  "text-left text-sm leading-normal font-normal ",
+  {
+    variants: {
+      variant: {
+        default:
+          "text-muted-foreground group-has-data-horizontal/field:text-balance [[data-variant=legend]+&]:-mt-1.5 last:mt-0 nth-last-2:-mt-1 [&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-primary",
+        error: "text-destructive font-medium dark:text-red-400",
+      },
+    },
+    defaultVariants: {
+      variant: "default",
+    },
+  },
+);
 
 function FieldDescription({
   className = "",
+  variant = "default",
   ...props
-}: React.ComponentProps<"p">) {
+}: React.ComponentProps<"p"> & { variant?: "default" | "error" }) {
   return (
     <p
       data-slot="field-description"
-      className={cn(
-        "text-left text-sm leading-normal font-normal text-muted-foreground group-has-data-horizontal/field:text-balance [[data-variant=legend]+&]:-mt-1.5",
-        "last:mt-0 nth-last-2:-mt-1",
-        "[&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-primary",
-        className,
-      )}
+      className={cn(fieldDescriptionVariants({ variant, className }))}
       {...props}
     />
   );

@@ -1,12 +1,12 @@
 "use client";
 
-import { quotes as initialQuotes } from "@/app/quotes";
 import { createContext, useState, useContext } from "react";
 import { getRandomNumber } from "@/app/utils";
-import { Quote } from "@/app/quotes";
+import { Quote } from "@/app/types/quotes";
 
 interface QuotesProviderProps {
   children: React.ReactNode;
+  initialQuotes: Quote[];
 }
 
 interface QuotesContextType {
@@ -40,7 +40,10 @@ export const useQuotesDispatch = () => {
   return context;
 };
 
-export function QuotesProvider({ children }: QuotesProviderProps) {
+export function QuotesProvider({
+  children,
+  initialQuotes,
+}: QuotesProviderProps) {
   const [quotes, setQuotes] = useState<Quote[]>(initialQuotes);
   const [currentQuoteIndex, setCurrentQuoteIndex] = useState(0);
 
